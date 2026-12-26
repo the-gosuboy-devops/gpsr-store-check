@@ -1,0 +1,10 @@
+name = "gpsr-store-check"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+
+# No bindings on purpose: this worker keeps no database, no KV and no queues.
+# Rate limiting is in-memory per isolate, which is free and good enough for a
+# five-scans-an-hour public tool.
+
+[observability]
+enabled = true
